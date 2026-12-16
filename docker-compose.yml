@@ -5,6 +5,12 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      target: builder
+      args:
+        - DATABASE_URL=postgresql://postgres:postgres@db:5432/cairn
+        - STRIPE_SECRET_KEY=sk_test_dummy
+        - STRIPE_WEBHOOK_SECRET=whsec_dummy
+        - NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_dummy
     container_name: cairn_web
     ports:
       - "3000:3000"
@@ -17,11 +23,30 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
     volumes:
       - .:/app
-      - /app/node_modules
       - /app/.next
-    command: sh -c "pnpm db:push && pnpm db:seed && pnpm dev"
+    command: ./node_modules/.bin/next dev
+
+  db-init:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+      args:
+        - DATABASE_URL=postgresql://postgres:postgres@db:5432/cairn
+        - STRIPE_SECRET_KEY=sk_test_dummy
+        - STRIPE_WEBHOOK_SECRET=whsec_dummy
+        - NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_dummy
+    container_name: cairn_db_init
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/cairn
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "npx drizzle-kit push && npx tsx src/db/seed.ts"
 
   db:
     image: postgres:18-alpine
