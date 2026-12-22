@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "../../node_modules/tailwindcss/dist/index.css";
 
 @theme {
   --color-slate-50: #f8fafc;
