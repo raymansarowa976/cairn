@@ -1,67 +1,120 @@
-@import "tailwindcss";
+@import "../../node_modules/tailwindcss/index.css";
 
 @theme {
-  --color-slate-50: #f8fafc;
-  --color-slate-100: #f1f5f9;
-  --color-slate-200: #e2e8f0;
-  --color-slate-300: #cbd5e1;
-  --color-slate-400: #94a3b8;
-  --color-slate-500: #64748b;
-  --color-slate-600: #475569;
-  --color-slate-700: #334155;
-  --color-slate-800: #1e293b;
-  --color-slate-900: #0f172a;
-  --color-slate-950: #020617;
+  /* Pine — deep evergreen (reference footer #04493a) */
+  --color-pine-50: #f1f7f4;
+  --color-pine-100: #dcebe4;
+  --color-pine-200: #bcd7cb;
+  --color-pine-300: #91b8a8;
+  --color-pine-400: #629380;
+  --color-pine-500: #447562;
+  --color-pine-600: #2f5d4d;
+  --color-pine-700: #21483c;
+  --color-pine-800: #0f4436;
+  --color-pine-900: #08372c;
+  --color-pine-950: #04241d;
 
-  --color-moss-50: #f6faf6;
-  --color-moss-100: #e8f5e8;
-  --color-moss-200: #d1e8d1;
-  --color-moss-300: #a3d1a3;
-  --color-moss-400: #70b070;
-  --color-moss-500: #4a904a;
-  --color-moss-600: #387238;
-  --color-moss-700: #2d5a2d;
-  --color-moss-800: #244724;
-  --color-moss-900: #1e3a1e;
-  --color-moss-950: #0f1f0f;
+  /* Olive — mossy field green (reference upper band #46533b) */
+  --color-olive-50: #f6f6ee;
+  --color-olive-100: #e9eadb;
+  --color-olive-200: #d4d7ba;
+  --color-olive-300: #b6bc92;
+  --color-olive-400: #969e6d;
+  --color-olive-500: #798256;
+  --color-olive-600: #5f6843;
+  --color-olive-700: #46533b;
+  --color-olive-800: #3a4331;
+  --color-olive-900: #2f3628;
+  --color-olive-950: #191d15;
 
-  --color-charcoal-50: #f5f5f5;
-  --color-charcoal-100: #e5e5e5;
-  --color-charcoal-200: #d4d4d4;
-  --color-charcoal-300: #a3a3a3;
-  --color-charcoal-400: #737373;
-  --color-charcoal-500: #525252;
-  --color-charcoal-600: #404040;
-  --color-charcoal-700: #333333;
-  --color-charcoal-800: #262626;
-  --color-charcoal-900: #1a1a1a;
-  --color-charcoal-950: #0d0d0d;
+  /* Gold — antique brass (reference accents #c09860) */
+  --color-gold-50: #fcf8ee;
+  --color-gold-100: #f6edd5;
+  --color-gold-200: #ecd9a8;
+  --color-gold-300: #dfc07c;
+  --color-gold-400: #cfa459;
+  --color-gold-500: #bf8f4d;
+  --color-gold-600: #a5753e;
+  --color-gold-700: #845b33;
+  --color-gold-800: #68482c;
+  --color-gold-900: #523a25;
+  --color-gold-950: #2e1f14;
 
-  --color-sandstone-50: #fdfcf8;
-  --color-sandstone-100: #f9f5eb;
-  --color-sandstone-200: #f1e9d1;
-  --color-sandstone-300: #e5d6a3;
-  --color-sandstone-400: #d4bc73;
-  --color-sandstone-500: #c4a450;
-  --color-sandstone-600: #a6853d;
-  --color-sandstone-700: #856832;
-  --color-sandstone-800: #6b532b;
-  --color-sandstone-900: #564324;
-  --color-sandstone-950: #2e2212;
+  /* Parchment — warm paper neutrals */
+  --color-parchment-50: #fbf8f2;
+  --color-parchment-100: #f4efe3;
+  --color-parchment-200: #e9e1d0;
+  --color-parchment-300: #d9cdb5;
+  --color-parchment-400: #c0af92;
+  --color-parchment-500: #a39074;
+  --color-parchment-600: #85735b;
+  --color-parchment-700: #695b49;
+  --color-parchment-800: #51473a;
+  --color-parchment-900: #3b332b;
 
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  /* Existing token families remapped to the same earth palette */
+  --color-slate-50: #faf7f1;
+  --color-slate-100: #f3eee4;
+  --color-slate-200: #e6ddd0;
+  --color-slate-300: #d2c6b3;
+  --color-slate-400: #a89a86;
+  --color-slate-500: #7f7263;
+  --color-slate-600: #64584c;
+  --color-slate-700: #4d433a;
+  --color-slate-800: #352f29;
+  --color-slate-900: #241f1a;
+  --color-slate-950: #161311;
+
+  --color-moss-50: #f4f7f2;
+  --color-moss-100: #e7efe2;
+  --color-moss-200: #ceddc4;
+  --color-moss-300: #a8c095;
+  --color-moss-400: #7f9f68;
+  --color-moss-500: #5f7f4a;
+  --color-moss-600: #4a663a;
+  --color-moss-700: #3b5230;
+  --color-moss-800: #2f4128;
+  --color-moss-900: #263521;
+  --color-moss-950: #141d12;
+
+  --color-charcoal-50: #f6f5f1;
+  --color-charcoal-100: #ebe8e0;
+  --color-charcoal-200: #d7d1c4;
+  --color-charcoal-300: #b6ad9c;
+  --color-charcoal-400: #8f8575;
+  --color-charcoal-500: #6f665a;
+  --color-charcoal-600: #564e45;
+  --color-charcoal-700: #3f3a33;
+  --color-charcoal-800: #2c2924;
+  --color-charcoal-900: #1f2521;
+  --color-charcoal-950: #131815;
+
+  --color-sandstone-50: #fbf8f2;
+  --color-sandstone-100: #f4efe3;
+  --color-sandstone-200: #e9e1d0;
+  --color-sandstone-300: #d9cdb5;
+  --color-sandstone-400: #c0af92;
+  --color-sandstone-500: #a39074;
+  --color-sandstone-600: #85735b;
+  --color-sandstone-700: #695b49;
+  --color-sandstone-800: #51473a;
+  --color-sandstone-900: #3b332b;
+  --color-sandstone-950: #241f1a;
+
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, monospace;
 
-  --radius-sm: 0.25rem;
+  --radius-sm: 0.2rem;
   --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
+  --radius-lg: 0.6rem;
+  --radius-xl: 0.9rem;
+  --radius-2xl: 1.25rem;
 
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-sm: 0 1px 2px 0 rgb(10 30 24 / 0.06);
+  --shadow-md: 0 8px 20px -12px rgb(10 30 24 / 0.28), 0 2px 6px -2px rgb(10 30 24 / 0.08);
+  --shadow-lg: 0 18px 40px -18px rgb(10 30 24 / 0.32), 0 6px 14px -8px rgb(10 30 24 / 0.12);
+  --shadow-xl: 0 28px 60px -24px rgb(10 30 24 / 0.4), 0 10px 20px -10px rgb(10 30 24 / 0.14);
 }
 
 * {
@@ -74,21 +127,52 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-slate-50);
+  background-color: var(--color-parchment-100);
   color: var(--color-charcoal-900);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-image:
+    radial-gradient(1200px 600px at 8% -10%, rgba(191, 143, 77, 0.10), transparent 60%),
+    radial-gradient(900px 500px at 92% 0%, rgba(70, 83, 59, 0.08), transparent 55%),
+    linear-gradient(180deg, #f7f2e8 0%, #efe8d9 100%);
+  min-height: 100%;
+}
+
+/* Film / paper grain across the whole interface (overlay so it reads on both
+   deep pine and parchment surfaces). */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.42;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.6' intercept='-0.3'/%3E%3CfeFuncG type='linear' slope='1.6' intercept='-0.3'/%3E%3CfeFuncB type='linear' slope='1.6' intercept='-0.3'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='190' height='190' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 190px 190px;
+  mix-blend-mode: overlay;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif);
+  letter-spacing: -0.012em;
+  font-optical-sizing: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: rgba(191, 143, 77, 0.45);
+  text-underline-offset: 3px;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-moss-500);
-  outline-offset: 2px;
+  outline: 2px solid var(--color-gold-400);
+  outline-offset: 3px;
 }
 
 ::selection {
-  background-color: var(--color-moss-200);
-  color: var(--color-moss-900);
+  background-color: var(--color-gold-300);
+  color: var(--color-pine-950);
 }
 
 img {
@@ -104,6 +188,10 @@ button {
 input, select, textarea {
   font-family: inherit;
   font-size: inherit;
+}
+
+.text-balance {
+  text-wrap: balance;
 }
 
 .sr-only {
